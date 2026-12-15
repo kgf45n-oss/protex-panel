@@ -2,7 +2,8 @@ name: Deploy PROTEX Panel
 
 on:
 push:
-branches: [main]
+branches:
+- main
 paths:
 - 'site/**'
 - '.github/workflows/deploy-pages.yml'
@@ -19,10 +20,10 @@ cancel-in-progress: true
 
 jobs:
 deploy:
+runs-on: ubuntu-latest
 environment:
 name: github-pages
 url: ${{ steps.deployment.outputs.page_url }}
-runs-on: ubuntu-latest
 
 steps:
   - name: Checkout
@@ -30,14 +31,12 @@ steps:
 
   - name: Configure Pages
     uses: actions/configure-pages@v5
-    with:
-      enablement: true
 
   - name: Upload panel
     uses: actions/upload-pages-artifact@v3
     with:
       name: github-pages
-      path: site
+      path: ./site
 
   - name: Deploy panel
     id: deployment
