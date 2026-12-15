@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PROTEX | پنل مدیر</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#07130f;--glass:rgba(21,51,38,.63);--line:rgba(164,255,198,.2);--green:#087b43;--green2:#20c978;--red:#a5263e;--text:#f1fff6;--muted:#a4c5b2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px 14px 35px;color:var(--text);font-family:system-ui,sans-serif;background:radial-gradient(ellipse at 10% 0%,#145d3b 0,transparent 42%),radial-gradient(ellipse at 100% 45%,#163d2d 0,transparent 38%),linear-gradient(145deg,#06100c,#10251a 55%,#050c09);max-width:900px;margin-inline:auto}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:0 12px 40px #0005,inset 0 1px #ffffff0d;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px}
+header{text-align:center;padding:25px 15px;margin-bottom:16px}
+.logo{width:66px;height:66px;margin:0 auto 12px;border:1px solid #57e99a77;border-radius:22px;display:grid;place-items:center;font-size:32px;background:linear-gradient(145deg,#1b9d5b55,#0b2117)}
+h1{font-size:25px;margin:0;letter-spacing:1px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.9;margin:8px 0 0}
+.panel{padding:17px;margin:14px 0}
+h2{font-size:17px;margin:0 0 7px}
+.hint{font-size:12px;color:var(--muted);line-height:1.9;margin:0 0 15px}
+label{display:block;font-size:13px;margin-bottom:8px;color:#d8f8e3}
+input{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#06140dcc;color:white;font:inherit;font-size:15px;outline:none}
+input:focus{border-color:#42d889}
+#permissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.permission{position:relative;min-height:75px;border-radius:15px;border:1px solid #ffffff20;color:white;font:inherit;font-size:13px;font-weight:650;padding:12px 9px;cursor:pointer;transition:transform .15s,border .15s,background .15s;line-height:1.7}
+.permission:active{transform:scale(.97)}
+.permission.on{background:linear-gradient(145deg,#087d46e8,#14552fe8);border-color:#50e99a88;box-shadow:inset 0 1px #ffffff16,0 5px 20px #00a95b13}
+.permission.off{background:linear-gradient(145deg,#81283bd9,#481a29e8);border-color:#ff829244}
+.state{display:block;font-size:11px;margin-top:4px;opacity:.9}
+.section-title{grid-column:1/-1;font-size:12px;color:#8df0b4;padding:10px 3px 0;letter-spacing:.4px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.action{padding:14px 8px;border-radius:14px;border:1px solid transparent;color:white;font:inherit;font-weight:750;cursor:pointer}
+.save{background:linear-gradient(135deg,#139653,#08723d);border-color:#69ef9f55}
+.back{background:#ffffff09;border-color:var(--line)}
+.status{font-size:13px;color:#b5e9c8;line-height:1.9;white-space:pre-line;margin:14px 2px 0;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid #45d88a45;background:#0b3a265c;border-radius:999px;padding:5px 10px;font-size:11px;color:#a5f3c3;margin-top:13px}
+footer{text-align:center;color:#719783;font-size:11px;padding:14px 5px;line-height:2}
+@media(min-width:600px){body{padding:28px 22px}#permissions{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<header class="glass">
+  <div class="logo">🛡️</div>
+  <h1>PROTEX</h1>
+  <p class="subtitle">پنل شیشه‌ای مدیریت دسترسی‌ها<br>مدیر گروه · انتخاب دسترسی دلخواه</p>
+  <span class="badge">پنل مدیریت گروه</span>
+</header>
+
+<section class="glass panel">
+  <h2>👤 مشخصات مدیر</h2>
+  <p class="hint">شناسه عددی کاربر موردنظر را وارد کن.</p>
+  <label for="userId">آیدی عددی کاربر</label>
+  <input id="userId" type="text" inputmode="numeric" placeholder="مثلاً 123456789" autocomplete="off">
+</section>
+
+<section class="glass panel">
+  <h2>⚙️ تنظیمات مورد نظر را اعمال کنید</h2>
+  <p class="hint">روی هر دسترسی بزن: سبز یعنی انتخاب‌شده و قرمز یعنی غیرفعال. می‌توانی هر مورد را جداگانه تغییر بدهی.</p>
+  <div id="permissions">
+    <div class="section-title">━━ مدیریت اصلی گروه ━━</div>
+    <button class="permission off" data-key="group_info">تغییر اطلاعات گروه<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="group_manage">مدیریت گروه<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="restrict">محدود کردن کاربران<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="invite">دعوت کاربران<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="live">مدیریت پخش زنده<span class="state">🔴 غیرفعال</span></button>
+
+    <div class="section-title">━━ پیام‌ها و گفتگو ━━</div>
+    <button class="permission off" data-key="pin">سنجاق کردن پیام<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="delete">حذف پیام<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="topics">مدیریت تاپیک<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="tags">مدیریت تگ‌ها<span class="state">🔴 غیرفعال</span></button>
+
+    <div class="section-title">━━ مدیریت استوری ━━</div>
+    <button class="permission off" data-key="edit_story">ویرایش استوری<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="publish_story">انتشار استوری<span class="state">🔴 غیرفعال</span></button>
+    <button class="permission off" data-key="delete_story">حذف استوری<span class="state">🔴 غیرفعال</span></button>
+  </div>
+
+  <div class="actions">
+    <button class="action save" id="save">✅ ثبت دسترسی‌ها</button>
+    <button class="action back" id="back">↩️ برگشت</button>
+  </div>
+  <div class="status" id="status" role="status">دسترسی‌های موردنظر را انتخاب کن.</div>
+</section>
+
+<footer>PROTEX SECURITY · پنل شیشه‌ای<br>انتخاب‌ها تا زمان اتصال به سرویس مدیریت، فقط در همین صفحه اعمال می‌شوند.</footer>
+
+<script>
+(() => {
+  const tg = window.Telegram?.WebApp;
+  tg?.ready();
+  tg?.expand();
+
+  const buttons = [...document.querySelectorAll('.permission')];
+  const status = document.getElementById('status');
+
+  buttons.forEach(button => {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      const active = button.classList.toggle('on');
+      button.classList.toggle('off', !active);
+      button.querySelector('.state').textContent = active ? '🟢 فعال' : '🔴 غیرفعال';
+      button.setAttribute('aria-pressed', String(active));
+      tg?.HapticFeedback?.selectionChanged();
+    });
+  });
+
+  document.getElementById('save').addEventListener('click', () => {
+    const userId = document.getElementById('userId').value.trim();
+    if (!/^\d+$/.test(userId)) {
+      status.textContent = 'ابتدا آیدی عددی معتبر کاربر را وارد کن.';
+      document.getElementById('userId').focus();
+      return;
+    }
+    const selected = buttons
+      .filter(button => button.classList.contains('on'))
+      .map(button => button.childNodes[0].textContent.trim());
+
+    status.textContent = 'پیش‌نمایش انتخاب‌ها برای آیدی ' + userId + ':\n' +
+      (selected.length ? '🟢 ' + selected.join('، ') : 'هیچ دسترسی‌ای انتخاب نشده است.') +
+      '\nاین انتخاب‌ها هنوز در تلگرام یا دیتابیس ثبت نشده‌اند.';
+    tg?.HapticFeedback?.notificationOccurred('success');
+  });
+
+  document.getElementById('back').addEventListener('click', () => {
+    if (history.length > 1) history.back();
+    else if (tg) tg.close();
+    else status.textContent = 'برای برگشت، صفحه قبلی را باز کن.';
+  });
+})();
+</script>
+</body>
+</html>
